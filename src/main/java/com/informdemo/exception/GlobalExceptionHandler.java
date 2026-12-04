@@ -30,6 +30,7 @@ public class GlobalExceptionHandler {
     ResponseEntity<Map<String, Object>> conflict(DataIntegrityViolationException ex) {
         return response(HttpStatus.CONFLICT, "A user with this email may already exist");
     }
+
     private ResponseEntity<Map<String, Object>> response(HttpStatus status, String message) {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("status", status.value()); body.put("error", message);

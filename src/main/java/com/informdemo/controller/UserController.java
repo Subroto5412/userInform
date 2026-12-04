@@ -18,8 +18,10 @@ public class UserController {
     public ResponseEntity<User> create(@Valid @RequestBody UserRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.create(request));
     }
+
     @GetMapping
     public List<User> findAll() { return service.findAll(); }
+
     @GetMapping("/{id}")
     public User findById(@PathVariable Long id) { return service.findById(id); }
     @PutMapping("/{id}")
