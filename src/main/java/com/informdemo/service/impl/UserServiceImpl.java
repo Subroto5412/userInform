@@ -25,16 +25,19 @@ public class UserServiceImpl implements UserService {
     public User findById(Long id) {
         return repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + id));
     }
+
     public User update(Long id, UserRequest r) {
         User user = findById(id);
         if (repository.existsByEmailAndIdNot(r.email(), id)) throw new IllegalArgumentException("Email is already registered");
         apply(user, r); return repository.save(user);
     }
+
     public void delete(Long id) { repository.delete(findById(id)); }
     @Transactional(readOnly = true)
     public List<User> search(String name) {
         return repository.findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(name, name);
     }
+
     private void apply(User u, UserRequest r) {
         u.setFirstName(r.firstName()); u.setLastName(r.lastName()); u.setEmail(r.email());
         u.setPhone(r.phone()); u.setAge(r.age()); u.setAddress(r.address());
