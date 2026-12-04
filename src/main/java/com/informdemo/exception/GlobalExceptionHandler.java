@@ -16,6 +16,7 @@ public class GlobalExceptionHandler {
     ResponseEntity<Map<String, Object>> badRequest(IllegalArgumentException ex) {
         return response(HttpStatus.BAD_REQUEST, ex.getMessage());
     }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     ResponseEntity<Map<String, Object>> validation(MethodArgumentNotValidException ex) {
         Map<String, String> errors = new LinkedHashMap<>();
@@ -24,6 +25,7 @@ public class GlobalExceptionHandler {
         body.put("status", 400); body.put("error", "Validation failed"); body.put("details", errors);
         return ResponseEntity.badRequest().body(body);
     }
+
     @ExceptionHandler(DataIntegrityViolationException.class)
     ResponseEntity<Map<String, Object>> conflict(DataIntegrityViolationException ex) {
         return response(HttpStatus.CONFLICT, "A user with this email may already exist");
